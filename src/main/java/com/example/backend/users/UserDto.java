@@ -36,6 +36,17 @@ public final class UserDto {
       Instant createdAt,
       Instant updatedAt) {}
 
+  /** Permissions are live grants for showing or hiding UI. Every endpoint still checks access. */
+  public record Current(
+      UUID id, // user id
+      String email, // user email
+      // @feature:rbac:start
+      UUID roleId, // assigned role
+      List<String> permissions, // granted permission names
+      // @feature:rbac:end
+      Instant createdAt,
+      Instant updatedAt) {}
+
   // @feature:rbac:start
   public record Role(UUID id, String name, List<PermissionDto.Brief> permissions) {}
 

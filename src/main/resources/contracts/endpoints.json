@@ -176,7 +176,7 @@
       "status": 200,
       "mediaType": "application/json",
       "requestDto": "none",
-      "responseDto": "Api.Success<UserDto.Safe>"
+      "responseDto": "Api.Success<UserDto.Current>"
     },
     {
       "id": "user.list",

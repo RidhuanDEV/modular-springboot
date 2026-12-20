@@ -108,6 +108,7 @@ public final class Settings {
       integer("RATE_" + group + "_WINDOW_SECONDS", 60, 1, 3600);
     }
     // @feature:redis:start
+    accessCacheSeconds();
     String namespace = text("REDIS_NAMESPACE", "backend");
     if (!namespace.matches("[A-Za-z0-9_-]{1,80}")) invalid("REDIS_NAMESPACE");
     try {
@@ -149,7 +150,8 @@ public final class Settings {
     uri("S3_ENDPOINT", "http://localhost:9000");
     if (!s3Prefix().matches("[a-z0-9][a-z0-9._-]{0,127}")) invalid("S3_PREFIX");
     // @feature:uploads:end
-    for (String origin : text("CORS_ORIGINS", "http://localhost:3000").split(",", -1)) {
+    for (String origin :
+        text("CORS_ORIGINS", "http://localhost:5173,http://localhost:3000").split(",", -1)) {
       URI value;
       try {
         value = URI.create(origin.trim());
@@ -188,6 +190,14 @@ public final class Settings {
   public Duration seconds(String key, int fallback) {
     return Duration.ofSeconds(integer(key, fallback, 1, 86400000));
   }
+
+  // @feature:redis:start
+  /** How long old access can survive when a change cannot reach Redis. */
+  public int accessCacheSeconds() {
+    return integer("ACCESS_CACHE_TTL_SECONDS", 60, 1, 300);
+  }
+
+  // @feature:redis:end
 
   /** Each rotated refresh token lives at most this long. */
   public Duration refreshIdle() {
